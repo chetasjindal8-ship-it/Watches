@@ -1,0 +1,833 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WATCHES | Timeless Engineering</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080a0e;
+    color: #f5eee2;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --gold: #c9a46a;
+    --dark: #080a0e;
+}
+
+header {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    width: 100%;
+    z-index: 20;
+    background: rgba(5, 7, 10, .75);
+    border-bottom: 1px solid rgba(201,164,106,.25);
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    letter-spacing: 4px;
+    color: var(--gold);
+}
+
+nav {
+    display: flex;
+    gap: 28px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 100px 8% 50px;
+    background:
+      radial-gradient(circle at 75% 45%, #29303a 0%, #11151b 35%, #080a0e 75%);
+}
+
+.hero-content {
+    max-width: 520px;
+    z-index: 2;
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(55px, 9vw, 110px);
+    line-height: .95;
+    letter-spacing: 5px;
+}
+
+.hero p {
+    margin: 25px 0;
+    color: #c5c1ba;
+    line-height: 1.8;
+    max-width: 420px;
+}
+
+.gold-btn {
+    display: inline-block;
+    padding: 15px 25px;
+    color: #080a0e;
+    background: var(--gold);
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 11px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.gold-btn:hover {
+    background: #f0d19a;
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    width: 42%;
+    max-width: 460px;
+    margin-left: auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 80px #000;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+}
+
+/* SCROLL ANIMATION */
+
+.experience {
+    height: 350vh;
+    position: relative;
+    background:
+      radial-gradient(ellipse at center, #20232a, #080a0e 70%);
+}
+
+.sticky-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.stage-heading {
+    position: absolute;
+    top: 9%;
+    z-index: 10;
+    text-align: center;
+    width: 100%;
+    pointer-events: none;
+}
+
+.stage-heading small {
+    color: var(--gold);
+    letter-spacing: 5px;
+}
+
+.stage-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 55px);
+    margin-top: 12px;
+}
+
+.watch-stage {
+    position: relative;
+    width: min(68vw, 570px);
+    height: min(76vh, 760px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.watch-photo {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transform: scale(.88) translateY(30px);
+    transition: opacity .12s linear;
+    filter: drop-shadow(0 25px 30px rgba(0,0,0,.6));
+    will-change: transform, opacity;
+}
+
+#photoOne {
+    opacity: 1;
+}
+
+.stage-caption {
+    position: absolute;
+    bottom: 7%;
+    z-index: 10;
+    text-align: center;
+    width: 100%;
+    padding: 0 20px;
+}
+
+.stage-caption h3 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 3vw, 35px);
+    margin-bottom: 10px;
+}
+
+.stage-caption p {
+    color: #c5c1ba;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+.scroll-progress {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 150px;
+    height: 2px;
+    background: #4c4c4c;
+    z-index: 11;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--gold);
+}
+
+/* COLLECTION */
+
+.section {
+    padding: 110px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-heading small {
+    color: var(--gold);
+    letter-spacing: 4px;
+}
+
+.section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 5vw, 48px);
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: #aaa;
+    line-height: 1.7;
+}
+
+.collection {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.collection-card {
+    background: #11151b;
+    border: 1px solid rgba(201,164,106,.25);
+    padding: 15px;
+    transition: .3s;
+}
+
+.collection-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--gold);
+}
+
+.collection-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.collection-card h3 {
+    color: var(--gold);
+    margin: 20px 0 10px;
+    font-family: Georgia, serif;
+}
+
+.collection-card p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+    align-items: center;
+    background: #101319;
+}
+
+.about img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.about h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 55px);
+    margin: 18px 0;
+}
+
+.about p {
+    color: #aaa;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+    background:
+      radial-gradient(circle at center, #242329, #080a0e 70%);
+}
+
+.contact h2 {
+    font-family: Georgia, serif;
+    font-size: 45px;
+    margin: 20px 0;
+}
+
+.contact p {
+    color: #bbb;
+    line-height: 2;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.outline-btn {
+    padding: 15px 23px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.outline-btn:hover {
+    background: var(--gold);
+    color: #080a0e;
+}
+
+/* FOOTER */
+
+footer {
+    background: #050608;
+    text-align: center;
+    padding: 40px 15px;
+    border-top: 1px solid rgba(201,164,106,.2);
+}
+
+footer h2 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #888;
+    font-size: 12px;
+    line-height: 2;
+}
+
+.footer-contact {
+    color: var(--gold);
+    margin-top: 15px;
+}
+
+/* MOBILE */
+
+@media(max-width: 750px) {
+    header {
+        padding: 0 5%;
+        height: 65px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 9px;
+        letter-spacing: 0;
+    }
+
+    .hero {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        padding-top: 110px;
+    }
+
+    .hero p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        width: 85%;
+        margin: 35px auto 0;
+    }
+
+    .watch-stage {
+        width: 92vw;
+        height: 65vh;
+    }
+
+    .stage-heading {
+        top: 7%;
+    }
+
+    .stage-caption {
+        bottom: 9%;
+    }
+
+    .collection {
+        grid-template-columns: 1fr;
+    }
+
+    .collection-card img {
+        height: 330px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">WATCHES</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#collection">COLLECTION</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="eyebrow">TIMELESS ENGINEERING</div>
+
+        <h1>WATCHES</h1>
+
+        <p>
+            Discover the intricate beauty of mechanical
+            watchmaking. Precision, craftsmanship and
+            timeless design come together in every detail.
+        </p>
+
+        <a href="#collection" class="gold-btn">
+            EXPLORE COLLECTION →
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img src="1000290127.webp"
+             alt="Rose gold mechanical watch">
+    </div>
+
+</section>
+
+<!-- SCROLL CONTROLLED WATCH EXPERIENCE -->
+
+<section class="experience" id="experience">
+
+    <div class="sticky-stage">
+
+        <div class="stage-heading">
+            <small>THE ART OF WATCHMAKING</small>
+            <h2>ENGINEERING IN MOTION</h2>
+        </div>
+
+        <div class="watch-stage">
+
+            <img
+                id="photoOne"
+                class="watch-photo"
+                src="1000290127.webp"
+                alt="Complete mechanical watch">
+
+            <img
+                id="photoTwo"
+                class="watch-photo"
+                src="1000290129.webp"
+                alt="Exploded mechanical watch components">
+
+            <img
+                id="photoThree"
+                class="watch-photo"
+                src="1000290128.webp"
+                alt="Reassembled mechanical watch">
+
+        </div>
+
+        <div class="stage-caption">
+            <h3 id="stageTitle">THE MASTERPIECE</h3>
+
+            <p id="stageDescription">
+                Precision crafted in every detail
+            </p>
+        </div>
+
+        <div class="scroll-progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- COLLECTION -->
+
+<section class="section" id="collection">
+
+    <div class="section-heading">
+        <small>OUR COLLECTION</small>
+        <h2>Discover Timeless Design</h2>
+        <p>
+            Explore the beauty of craftsmanship and
+            mechanical watchmaking.
+        </p>
+    </div>
+
+    <div class="collection">
+
+        <div class="collection-card">
+            <img src="1000290127.webp"
+                 alt="Complete rose gold watch">
+            <h3>Classic Collection</h3>
+            <p>
+                A sophisticated design with a dark blue
+                leather strap and rose-gold finish.
+            </p>
+        </div>
+
+        <div class="collection-card">
+            <img src="1000290129.webp"
+                 alt="Watch mechanism">
+            <h3>Mechanical Collection</h3>
+            <p>
+                Explore the intricate mechanical
+                architecture inside the watch.
+            </p>
+        </div>
+
+        <div class="collection-card">
+            <img src="1000290128.webp"
+                 alt="Finished mechanical watch">
+            <h3>Premium Collection</h3>
+            <p>
+                A detailed timepiece bringing together
+                precision and elegant design.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section about" id="about">
+
+    <img src="1000290129.webp"
+         alt="Exploded view of mechanical watch">
+
+    <div>
+        <div class="eyebrow">ABOUT OUR SHOP</div>
+
+        <h2>Every Second Matters</h2>
+
+        <p>
+            A watch is more than an instrument that tells
+            time. It represents craftsmanship, precision
+            and personal style.
+        </p>
+
+        <p>
+            Discover the details behind mechanical
+            watchmaking and the beauty of every component.
+        </p>
+
+        <a href="#contact" class="gold-btn">
+            VISIT OUR STORE →
+        </a>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="section contact" id="contact">
+
+    <div class="eyebrow">GET IN TOUCH</div>
+
+    <h2>Visit Our Store</h2>
+
+    <p>
+        K.C. Road, Barnala, Punjab, India
+        <br>
+        Phone: 9887655445
+        <br>
+        Sells best shop
+    </p>
+
+    <div class="contact-buttons">
+
+        <a class="outline-btn"
+           href="tel:9887655445">
+            CALL NOW
+        </a>
+
+        <a class="outline-btn"
+           href="https://wa.me/919887655445"
+           target="_blank">
+            WHATSAPP
+        </a>
+
+        <a class="outline-btn"
+           href="https://www.google.com/maps/search/?api=1&query=K.C.+Road+Barnala+Punjab+India"
+           target="_blank">
+            GET DIRECTIONS
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h2>WATCHES</h2>
+
+    <p>Timeless Elegance • Mechanical Precision</p>
+
+    <p>© 2026 WATCHES. All Rights Reserved.</p>
+
+    <p class="footer-contact">
+        For website contact :- chetasjindal8@gmail.com
+    </p>
+
+</footer>
+
+<script>
+
+/* SCROLL CONTROLLED IMAGE TRANSITION */
+
+const experience = document.querySelector(".experience");
+
+const photoOne = document.getElementById("photoOne");
+const photoTwo = document.getElementById("photoTwo");
+const photoThree = document.getElementById("photoThree");
+
+const stageTitle = document.getElementById("stageTitle");
+const stageDescription =
+    document.getElementById("stageDescription");
+
+const progressFill =
+    document.getElementById("progressFill");
+
+function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+}
+
+function smooth(start, end, value) {
+    let x = clamp((value - start) / (end - start), 0, 1);
+    return x * x * (3 - 2 * x);
+}
+
+function updateWatchAnimation() {
+
+    const rect = experience.getBoundingClientRect();
+
+    const total = experience.offsetHeight -
+                  window.innerHeight;
+
+    const travelled = -rect.top;
+
+    const progress = clamp(travelled / total, 0, 1);
+
+    /*
+      0.00 - 0.30 = complete watch
+      0.30 - 0.70 = exploded watch
+      0.70 - 1.00 = reassembled watch
+    */
+
+    const opening = smooth(0.18, 0.42, progress);
+    const closing = smooth(0.62, 0.90, progress);
+
+    let opacityOne = 1 - opening;
+    let opacityTwo = opening * (1 - closing);
+    let opacityThree = closing;
+
+    photoOne.style.opacity = opacityOne;
+    photoTwo.style.opacity = opacityTwo;
+    photoThree.style.opacity = opacityThree;
+
+    /*
+      Add controlled movement and scale to
+      each actual reference photograph.
+    */
+
+    photoOne.style.transform =
+        `scale(${1 + progress * 0.12})
+         translateY(${progress * -25}px)`;
+
+    photoTwo.style.transform =
+        `scale(${1.08 - progress * 0.08})
+         translateY(${(0.5 - progress) * 35}px)`;
+
+    photoThree.style.transform =
+        `scale(${1.08 - progress * 0.08})
+         translateY(${(1 - progress) * 25}px)`;
+
+    progressFill.style.width = (progress * 100) + "%";
+
+    if (progress < 0.30) {
+
+        stageTitle.textContent = "THE MASTERPIECE";
+
+        stageDescription.textContent =
+            "Precision crafted in every detail";
+
+    } else if (progress < 0.70) {
+
+        stageTitle.textContent = "THE MECHANISM";
+
+        stageDescription.textContent =
+            "Discover the components behind the movement";
+
+    } else {
+
+        stageTitle.textContent = "THE FINAL MASTERPIECE";
+
+        stageDescription.textContent =
+            "Every component returns to its perfect position";
+
+    }
+}
+
+let ticking = false;
+
+window.addEventListener("scroll", () => {
+
+    if (!ticking) {
+
+        window.requestAnimationFrame(() => {
+
+            updateWatchAnimation();
+
+            ticking = false;
+
+        });
+
+        ticking = true;
+    }
+
+}, { passive: true });
+
+window.addEventListener("resize", updateWatchAnimation);
+
+updateWatchAnimation();
+
+/* CHECK IMAGE LOADING */
+
+[
+    photoOne,
+    photoTwo,
+    photoThree
+].forEach(image => {
+
+    image.addEventListener("error", () => {
+
+        console.error(
+            "Image failed to load:",
+            image.src
+        );
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
