@@ -1,0 +1,1065 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b12">
+
+<title>WATCHES | Luxury Timepieces</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background: #080b12;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --gold: #d8b17d;
+    --explode: 0;
+    --rotate: 0deg;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 23px 7%;
+    z-index: 30;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(#05070bbb, transparent);
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+nav .links {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* SCROLL ANIMATION */
+
+.animation-section {
+    height: 450vh;
+    position: relative;
+}
+
+.sticky-stage {
+    height: 100vh;
+    height: 100svh;
+    min-height: 550px;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    background: #080b12;
+    perspective: 1100px;
+}
+
+.background-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0;
+    transition: opacity .12s linear;
+}
+
+#photo1 { opacity: 1; }
+
+.dark-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,.55),
+        rgba(0,0,0,.08)
+    );
+    pointer-events: none;
+}
+
+/* HERO TEXT */
+
+.hero-text {
+    position: absolute;
+    z-index: 5;
+    top: 32%;
+    left: 7%;
+    max-width: 400px;
+    transition: opacity .2s;
+    pointer-events: none;
+}
+
+.hero-text small {
+    color: var(--gold);
+    letter-spacing: 5px;
+}
+
+.hero-text h1 {
+    font-size: clamp(43px, 7vw, 80px);
+    margin: 22px 0;
+    line-height: 1.05;
+    letter-spacing: 3px;
+}
+
+.hero-text p {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 3D WATCH SCENE */
+
+.watch-scene {
+    position: absolute;
+    z-index: 4;
+    width: min(78vw, 620px);
+    height: min(88vh, 850px);
+    top: 50%;
+    left: 50%;
+    transform:
+        translate(-50%, -50%)
+        rotateX(8deg)
+        rotateZ(var(--rotate));
+    transform-style: preserve-3d;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.watch-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* WATCH COMPONENTS */
+
+.part {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+#strapTop {
+    transform: translateY(calc(var(--explode) * -150px));
+}
+
+#strapBottom {
+    transform: translateY(calc(var(--explode) * 150px));
+}
+
+#glass {
+    transform:
+        translateY(calc(var(--explode) * -205px))
+        scale(calc(1 + var(--explode) * .08));
+}
+
+#bezel {
+    transform: translateY(calc(var(--explode) * -125px));
+}
+
+#dial {
+    transform: translateY(calc(var(--explode) * 30px));
+}
+
+#gears {
+    transform:
+        translateY(calc(var(--explode) * 115px))
+        rotate(calc(var(--explode) * 35deg));
+}
+
+#hands {
+    transform:
+        translateY(calc(var(--explode) * -55px))
+        rotate(calc(var(--explode) * 100deg));
+}
+
+#movement {
+    transform: translateY(calc(var(--explode) * 175px));
+}
+
+#case {
+    transform: translateY(calc(var(--explode) * 220px));
+}
+
+/* SCROLL INDICATOR */
+
+.scroll-hint {
+    position: absolute;
+    z-index: 10;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 10px;
+    pointer-events: none;
+}
+
+/* CONTENT SECTIONS */
+
+.section {
+    padding: 100px 8%;
+    background: #0b1019;
+    text-align: center;
+}
+
+.gold {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.section h2 {
+    font-size: clamp(32px, 5vw, 55px);
+    margin: 25px 0;
+}
+
+.description {
+    max-width: 650px;
+    margin: auto;
+    color: #aaa;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* COLLECTION */
+
+.collection {
+    padding: 100px 7%;
+    background: #080b12;
+}
+
+.collection h2 {
+    text-align: center;
+    font-size: 40px;
+    margin: 20px 0 50px;
+}
+
+.watch-card {
+    max-width: 950px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #111927;
+    border: 1px solid #59452f;
+}
+
+.watch-card img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-info h3 {
+    color: var(--gold);
+    font-size: 29px;
+    margin-bottom: 20px;
+}
+
+.card-info p {
+    color: #aaa;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* BUTTONS */
+
+.button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 14px 25px;
+    margin: 10px 5px;
+    background: var(--gold);
+    color: #111;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+/* ABOUT */
+
+.about {
+    padding: 100px 7%;
+    text-align: center;
+    background: #111927;
+}
+
+.about h2 {
+    margin: 25px 0;
+    font-size: 45px;
+}
+
+/* CONTACT */
+
+.contact {
+    padding: 100px 7%;
+    text-align: center;
+    background: linear-gradient(135deg,#17202d,#080b12);
+}
+
+.contact h2 {
+    font-size: 45px;
+    margin: 25px 0;
+}
+
+.contact-details {
+    color: #ccc;
+    line-height: 2.7;
+    margin-top: 25px;
+}
+
+.contact-details strong {
+    color: var(--gold);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 35px 15px;
+    background: #040609;
+    color: #888;
+    text-align: center;
+    font-size: 12px;
+    line-height: 2.2;
+    letter-spacing: 1px;
+}
+
+footer a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+/* MOBILE */
+
+@media(max-width:650px) {
+
+    nav { padding: 20px 5%; }
+
+    .logo {
+        font-size: 17px;
+        letter-spacing: 3px;
+    }
+
+    nav .links { gap: 10px; }
+
+    nav a {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hero-text {
+        top: 17%;
+        left: 6%;
+        max-width: 280px;
+    }
+
+    .hero-text h1 { font-size: 43px; }
+
+    .hero-text p { font-size: 12px; }
+
+    .watch-scene {
+        width: 95vw;
+        height: 76vh;
+        top: 57%;
+    }
+
+    .watch-card { grid-template-columns: 1fr; }
+
+    .watch-card img { height: 300px; }
+
+    .card-info { padding: 28px; }
+
+    .section,
+    .collection,
+    .about,
+    .contact {
+        padding: 75px 6%;
+    }
+
+    .collection h2,
+    .contact h2,
+    .about h2 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="logo">WATCHES.</div>
+
+    <div class="links">
+        <a href="#home">HOME</a>
+        <a href="#collection">COLLECTION</a>
+        <a href="#contact">CONTACT</a>
+    </div>
+</nav>
+
+
+<!-- SCROLL WATCH EXPERIENCE -->
+
+<section class="animation-section" id="home">
+
+<div class="sticky-stage">
+
+    <!-- THREE PHOTOGRAPHS -->
+
+    <img src="./watch-hero.webp"
+         class="background-photo"
+         id="photo1"
+         alt="Luxury watch">
+
+    <img src="./watch-exploded.webp"
+         class="background-photo"
+         id="photo2"
+         alt="Exploded watch">
+
+    <img src="./watch-finished.webp"
+         class="background-photo"
+         id="photo3"
+         alt="Finished watch">
+
+    <div class="dark-overlay"></div>
+
+    <!-- HERO TEXT -->
+
+    <div class="hero-text" id="heroText">
+        <small>THE ART OF TIME</small>
+
+        <h1>TIMELESS<br>PRECISION.</h1>
+
+        <p>
+            Discover the beauty of mechanical
+            craftsmanship and premium watch design.
+        </p>
+    </div>
+
+    <!-- ANIMATED WATCH -->
+
+    <div class="watch-scene" id="watchScene">
+
+    <svg class="watch-svg"
+         viewBox="0 0 600 800"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+
+            <radialGradient id="goldMetal">
+                <stop offset="0%" stop-color="#f8dfae"/>
+                <stop offset="50%" stop-color="#c99755"/>
+                <stop offset="100%" stop-color="#76502e"/>
+            </radialGradient>
+
+            <radialGradient id="darkDial">
+                <stop offset="0%" stop-color="#364052"/>
+                <stop offset="100%" stop-color="#090e18"/>
+            </radialGradient>
+
+            <linearGradient id="leather" x2="1" y2="1">
+                <stop stop-color="#35445b"/>
+                <stop offset="50%" stop-color="#101a2a"/>
+                <stop offset="100%" stop-color="#080d17"/>
+            </linearGradient>
+
+        </defs>
+
+        <!-- UPPER STRAP -->
+
+        <g id="strapTop" class="part">
+
+            <path d="M220 60 Q300 25 380 60
+                     L365 250 L235 250 Z"
+                  fill="url(#leather)"
+                  stroke="#b38b61"
+                  stroke-width="5"/>
+
+            <path d="M245 80 L250 225 M355 80 L350 225"
+                  stroke="#c49b70"
+                  stroke-width="3"
+                  stroke-dasharray="8 8"/>
+
+        </g>
+
+        <!-- LOWER STRAP -->
+
+        <g id="strapBottom" class="part">
+
+            <path d="M235 550 L365 550 L380 755
+                     Q300 780 220 755 Z"
+                  fill="url(#leather)"
+                  stroke="#b38b61"
+                  stroke-width="5"/>
+
+            <path d="M250 570 L245 735 M350 570 L355 735"
+                  stroke="#c49b70"
+                  stroke-width="3"
+                  stroke-dasharray="8 8"/>
+
+        </g>
+
+        <!-- CASE -->
+
+        <g id="case" class="part">
+
+            <circle cx="300" cy="400" r="190"
+                    fill="#121a28"
+                    stroke="url(#goldMetal)"
+                    stroke-width="25"/>
+
+            <circle cx="300" cy="400" r="173"
+                    fill="none"
+                    stroke="#f0c991"
+                    stroke-width="5"/>
+
+            <rect x="478" y="370" width="50" height="60"
+                  rx="12"
+                  fill="url(#goldMetal)"
+                  stroke="#5f4127"
+                  stroke-width="5"/>
+
+            <path d="M495 378 V422 M505 378 V422"
+                  stroke="#6f4b2c"
+                  stroke-width="4"/>
+
+        </g>
+
+        <!-- MOVEMENT -->
+
+        <g id="movement" class="part">
+
+            <circle cx="300" cy="400" r="153"
+                    fill="#0b111c"
+                    stroke="#b18a59"
+                    stroke-width="5"/>
+
+            <circle cx="300" cy="400" r="135"
+                    fill="url(#darkDial)"
+                    stroke="#7c8799"
+                    stroke-width="4"/>
+
+        </g>
+
+        <!-- GEARS -->
+
+        <g id="gears" class="part">
+
+            <circle cx="300" cy="400" r="68"
+                    fill="#18202d"
+                    stroke="#d4ad76"
+                    stroke-width="7"
+                    stroke-dasharray="9 5"/>
+
+            <circle cx="300" cy="400" r="43"
+                    fill="none"
+                    stroke="#c69a62"
+                    stroke-width="8"/>
+
+            <circle cx="300" cy="400" r="17"
+                    fill="url(#goldMetal)"/>
+
+            <circle cx="220" cy="350" r="32"
+                    fill="#252c37"
+                    stroke="#d6b27e"
+                    stroke-width="7"
+                    stroke-dasharray="7 4"/>
+
+            <circle cx="220" cy="350" r="12"
+                    fill="url(#goldMetal)"/>
+
+            <circle cx="380" cy="350" r="28"
+                    fill="#202a39"
+                    stroke="#d6b27e"
+                    stroke-width="6"
+                    stroke-dasharray="6 4"/>
+
+            <circle cx="380" cy="350" r="10"
+                    fill="url(#goldMetal)"/>
+
+            <circle cx="300" cy="485" r="28"
+                    fill="#202a39"
+                    stroke="#d6b27e"
+                    stroke-width="6"
+                    stroke-dasharray="6 4"/>
+
+            <circle cx="300" cy="485" r="10"
+                    fill="url(#goldMetal)"/>
+
+            <path d="M220 350 L300 400 L380 350
+                     M300 400 L300 485"
+                  fill="none"
+                  stroke="#b9a17c"
+                  stroke-width="5"/>
+
+        </g>
+
+        <!-- DIAL -->
+
+        <g id="dial" class="part">
+
+            <circle cx="300" cy="400" r="143"
+                    fill="none"
+                    stroke="#d8b17d"
+                    stroke-width="3"/>
+
+            <g stroke="#e8c99a" stroke-width="9"
+               stroke-linecap="round">
+
+                <path d="M300 268 V288"/>
+                <path d="M300 512 V532"/>
+                <path d="M168 400 H188"/>
+                <path d="M412 400 H432"/>
+                <path d="M207 307 L222 322"/>
+                <path d="M378 478 L393 493"/>
+                <path d="M393 307 L378 322"/>
+                <path d="M222 478 L207 493"/>
+                <path d="M245 275 L251 292"/>
+                <path d="M355 508 L349 525"/>
+                <path d="M425 345 L407 351"/>
+                <path d="M193 455 L175 461"/>
+
+            </g>
+
+            <circle cx="300" cy="400" r="125"
+                    fill="none"
+                    stroke="#9b8c76"
+                    stroke-width="2"
+                    stroke-dasharray="2 7"/>
+
+        </g>
+
+        <!-- HANDS -->
+
+        <g id="hands" class="part">
+
+            <path d="M300 400 L300 290"
+                  stroke="#f2d4a3"
+                  stroke-width="9"
+                  stroke-linecap="round"/>
+
+            <path d="M300 400 L375 435"
+                  stroke="#e0b77e"
+                  stroke-width="7"
+                  stroke-linecap="round"/>
+
+            <path d="M300 400 L240 450"
+                  stroke="white"
+                  stroke-width="3"
+                  stroke-linecap="round"/>
+
+            <circle cx="300" cy="400" r="13"
+                    fill="url(#goldMetal)"
+                    stroke="#fff0ce"
+                    stroke-width="3"/>
+
+        </g>
+
+        <!-- GLASS -->
+
+        <g id="glass" class="part">
+
+            <circle cx="300" cy="400" r="180"
+                    fill="#c4d5e5"
+                    fill-opacity=".09"
+                    stroke="#f4e2c5"
+                    stroke-width="8"/>
+
+            <path d="M175 275 Q260 190 380 260"
+                  fill="none"
+                  stroke="white"
+                  stroke-opacity=".35"
+                  stroke-width="9"
+                  stroke-linecap="round"/>
+
+            <path d="M185 290 L225 255"
+                  fill="none"
+                  stroke="white"
+                  stroke-opacity=".25"
+                  stroke-width="4"/>
+
+        </g>
+
+        <!-- BEZEL -->
+
+        <g id="bezel" class="part">
+
+            <circle cx="300" cy="400" r="187"
+                    fill="none"
+                    stroke="url(#goldMetal)"
+                    stroke-width="12"/>
+
+        </g>
+
+    </svg>
+
+    </div>
+
+    <div class="scroll-hint">
+        SCROLL TO EXPERIENCE
+        <br><br>↓
+    </div>
+
+</div>
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="section">
+
+    <div class="gold">BEYOND ORDINARY</div>
+
+    <h2>TIME IS LUXURY.</h2>
+
+    <p class="description">
+        Explore elegant timepieces and the beauty
+        of mechanical craftsmanship.
+        Discover a new standard of timeless style.
+    </p>
+
+</section>
+
+
+<!-- COLLECTION -->
+
+<section class="collection" id="collection">
+
+    <div class="gold" style="text-align:center">
+        OUR COLLECTION
+    </div>
+
+    <h2>THE WATCH EXPERIENCE</h2>
+
+    <div class="watch-card">
+
+        <img src="./watch-hero.webp"
+             alt="Luxury mechanical watch"
+             loading="lazy">
+
+        <div class="card-info">
+
+            <h3>Mechanical Excellence</h3>
+
+            <p>
+                Discover the beauty of mechanical
+                watch design, detailed craftsmanship
+                and sophisticated styling.
+            </p>
+
+            <a href="#contact" class="button">
+                ENQUIRE NOW
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about">
+
+    <div class="gold">OUR PROMISE</div>
+
+    <h2>THE BEST WATCH SHOP.</h2>
+
+    <p class="description">
+        Your destination for stylish watches
+        in Barnala. Visit us and discover
+        your next favourite timepiece.
+    </p>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="gold">GET IN TOUCH</div>
+
+    <h2>VISIT OUR STORE.</h2>
+
+    <div class="contact-details">
+
+        <p><strong>SHOP:</strong> WATCHES</p>
+
+        <p><strong>PHONE:</strong> 9887655445</p>
+
+        <p>
+            <strong>ADDRESS:</strong>
+            K.C. Road, Barnala, Punjab, India
+        </p>
+
+        <p><strong>TAGLINE:</strong> Sells Best Shop</p>
+
+    </div>
+
+    <a href="tel:+919887655445" class="button">
+        CALL NOW
+    </a>
+
+    <a href="https://wa.me/919887655445"
+       target="_blank"
+       rel="noopener"
+       class="button">
+        WHATSAPP
+    </a>
+
+    <a href="https://www.google.com/maps/search/?api=1&query=K.C.+Road+Barnala+Punjab"
+       target="_blank"
+       rel="noopener"
+       class="button">
+        GET DIRECTIONS
+    </a>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    WATCHES. | K.C. ROAD, BARNALA
+
+    <br>
+
+    © 2026 WATCHES. ALL RIGHTS RESERVED.
+
+    <br><br>
+
+    For website contact:
+    <a href="mailto:chetasjindal8@gmail.com">
+        chetasjindal8@gmail.com
+    </a>
+
+</footer>
+
+
+<!-- COMPLETE SCROLL ANIMATION ENGINE -->
+
+<script>
+
+const section =
+    document.querySelector(".animation-section");
+
+const photo1 =
+    document.getElementById("photo1");
+
+const photo2 =
+    document.getElementById("photo2");
+
+const photo3 =
+    document.getElementById("photo3");
+
+const scene =
+    document.getElementById("watchScene");
+
+const heroText =
+    document.getElementById("heroText");
+
+
+function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+}
+
+
+function smooth(start, end, value) {
+
+    let t = clamp(
+        (value - start) / (end - start),
+        0,
+        1
+    );
+
+    return t * t * (3 - 2 * t);
+
+}
+
+
+function updateWatch() {
+
+    const rect = section.getBoundingClientRect();
+
+    const distance =
+        section.offsetHeight - window.innerHeight;
+
+    if (distance <= 0) return;
+
+    const progress = clamp(
+        -rect.top / distance,
+        0,
+        1
+    );
+
+
+    /* BACKGROUND PHOTOGRAPHS */
+
+    const firstToSecond =
+        smooth(0.10, 0.43, progress);
+
+    const secondToThird =
+        smooth(0.57, 0.90, progress);
+
+    photo1.style.opacity =
+        1 - firstToSecond;
+
+    photo2.style.opacity =
+        firstToSecond * (1 - secondToThird);
+
+    photo3.style.opacity =
+        secondToThird;
+
+
+    /* WATCH PARTS SEPARATE AND REASSEMBLE */
+
+    let explode;
+
+    if (progress < 0.50) {
+
+        explode = smooth(
+            0.12,
+            0.50,
+            progress
+        );
+
+    } else {
+
+        explode = 1 - smooth(
+            0.50,
+            0.88,
+            progress
+        );
+
+    }
+
+    document.documentElement.style.setProperty(
+        "--explode",
+        explode.toFixed(3)
+    );
+
+
+    /* 360 DEGREE WATCH ROTATION */
+
+    const rotation = progress * 360;
+
+    document.documentElement.style.setProperty(
+        "--rotate",
+        rotation + "deg"
+    );
+
+
+    /* WATCH VISIBILITY */
+
+    let visibility = smooth(
+        0.08,
+        0.28,
+        progress
+    );
+
+    visibility *= 1 - smooth(
+        0.90,
+        1.0,
+        progress
+    );
+
+    scene.style.opacity = visibility;
+
+
+    /* HERO TEXT */
+
+    heroText.style.opacity =
+        1 - smooth(0.04, 0.22, progress);
+
+}
+
+
+/* CHECK IMAGE LOADING */
+
+[
+    photo1,
+    photo2,
+    photo3
+].forEach(image => {
+
+    image.addEventListener("error", () => {
+
+        console.error(
+            "Image failed to load:",
+            image.src
+        );
+
+    });
+
+    image.addEventListener("load", () => {
+
+        console.log(
+            "Image loaded successfully:",
+            image.src
+        );
+
+    });
+
+});
+
+
+/* INITIAL ANIMATION UPDATE */
+
+updateScrollAnimation();
+
+
+</script>
+
+</body>
+</html>
