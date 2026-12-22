@@ -1,0 +1,1368 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WATCHES | Premium Timepieces</title>
+
+<style>
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+:root {
+    --gold: #d6ad60;
+    --explode: 0;
+    --watch-rotation: 0deg;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 20;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 5px;
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 13px;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background:
+        linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.75)),
+        url("watch-hero.webp") center/cover no-repeat;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 30px;
+}
+
+.hero-small {
+    color: var(--gold);
+    letter-spacing: 7px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 10vw, 110px);
+    letter-spacing: 12px;
+    font-weight: 900;
+    text-shadow: 0 5px 30px black;
+}
+
+.hero p {
+    margin-top: 20px;
+    color: #ddd;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 16px 35px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    letter-spacing: 3px;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: var(--gold);
+    color: black;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+/* =========================
+   SCROLL ANIMATION SECTION
+========================= */
+
+.scroll-section {
+    height: 450vh;
+    position: relative;
+    background: #050505;
+}
+
+.sticky-stage {
+    height: 100vh;
+    width: 100%;
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #080808;
+}
+
+/* BACKGROUND PHOTOS */
+
+.stage-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#photo1 {
+    opacity: 1;
+}
+
+#photo2,
+#photo3 {
+    opacity: 0;
+}
+
+.photo-shade {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.72),
+            rgba(0,0,0,.18),
+            rgba(0,0,0,.65)
+        );
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ANIMATION TEXT */
+
+.stage-heading {
+    position: absolute;
+    left: 7%;
+    top: 25%;
+    z-index: 5;
+    max-width: 350px;
+    pointer-events: none;
+}
+
+.stage-heading span {
+    color: var(--gold);
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.stage-heading h2 {
+    font-size: clamp(30px, 5vw, 60px);
+    margin-top: 18px;
+    line-height: 1.1;
+}
+
+.stage-heading p {
+    margin-top: 18px;
+    color: #ddd;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* =========================
+   ANIMATED WATCH SVG
+========================= */
+
+.watch-scene {
+    width: min(43vw, 450px);
+    min-width: 260px;
+    aspect-ratio: 500 / 500;
+    position: absolute;
+    z-index: 4;
+    left: 62%;
+    top: 50%;
+    transform:
+        translate(-50%, -50%)
+        rotate(var(--watch-rotation));
+    transition: transform .1s linear;
+    pointer-events: none;
+    filter: drop-shadow(0 20px 35px rgba(0,0,0,.5));
+}
+
+.watch-scene svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* Watch body */
+
+.watch-body {
+    transform-origin: 250px 250px;
+}
+
+/* Moving watch parts */
+
+.watch-top {
+    transform:
+        translateY(calc(var(--explode) * -105px));
+}
+
+.watch-bottom {
+    transform:
+        translateY(calc(var(--explode) * 105px));
+}
+
+.watch-left {
+    transform:
+        translateX(calc(var(--explode) * -90px));
+}
+
+.watch-right {
+    transform:
+        translateX(calc(var(--explode) * 90px));
+}
+
+.watch-movement {
+    transform:
+        scale(calc(1 + var(--explode) * .20));
+    transform-origin: 250px 250px;
+}
+
+.watch-gear-one {
+    transform:
+        translate(
+            calc(var(--explode) * -45px),
+            calc(var(--explode) * -45px)
+        );
+}
+
+.watch-gear-two {
+    transform:
+        translate(
+            calc(var(--explode) * 45px),
+            calc(var(--explode) * 40px)
+        );
+}
+
+.watch-glass {
+    transform:
+        translateY(calc(var(--explode) * -135px));
+}
+
+/* Scroll hint */
+
+.scroll-hint {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+/* =========================
+   COLLECTION SECTION
+========================= */
+
+.collection {
+    padding: 110px 7%;
+    background: #0b0b0b;
+    text-align: center;
+}
+
+.section-label {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 5px;
+}
+
+.section-title {
+    font-size: clamp(35px, 6vw, 65px);
+    margin-top: 20px;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+}
+
+.section-description {
+    max-width: 600px;
+    margin: 0 auto 55px;
+    color: #aaa;
+    line-height: 1.8;
+}
+
+.watch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.watch-card {
+    background: #151515;
+    border: 1px solid #292929;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.watch-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--gold);
+}
+
+.watch-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    display: block;
+    transition: .5s;
+}
+
+.watch-card:hover img {
+    transform: scale(1.06);
+}
+
+.watch-card-content {
+    padding: 25px;
+}
+
+.watch-card h3 {
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+.watch-card p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* =========================
+   ABOUT SECTION
+========================= */
+
+.about {
+    min-height: 450px;
+    padding: 110px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background:
+        linear-gradient(rgba(0,0,0,.85),rgba(0,0,0,.85)),
+        url("watch-finished.webp") center/cover fixed;
+}
+
+.about-content {
+    max-width: 750px;
+}
+
+.about h2 {
+    font-size: clamp(35px, 6vw, 60px);
+    margin: 20px 0;
+}
+
+.about p {
+    color: #ccc;
+    line-height: 2;
+}
+
+/* =========================
+   CONTACT SECTION
+========================= */
+
+.contact {
+    padding: 110px 7%;
+    text-align: center;
+    background: #090909;
+}
+
+.contact h2 {
+    font-size: clamp(35px, 6vw, 60px);
+    margin: 20px 0;
+}
+
+.contact-info {
+    color: #ccc;
+    line-height: 2.2;
+    margin: 30px auto;
+}
+
+.contact-info strong {
+    color: var(--gold);
+}
+
+.contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.contact-btn {
+    display: inline-block;
+    padding: 16px 25px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.contact-btn:hover {
+    background: var(--gold);
+    color: black;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #030303;
+    padding: 35px 15px;
+    text-align: center;
+    border-top: 1px solid #242424;
+}
+
+.footer-logo {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+footer p {
+    margin-top: 15px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+footer .website-contact {
+    color: var(--gold);
+    margin-top: 15px;
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media(max-width: 768px) {
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: rgba(0,0,0,.96);
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero h1 {
+        letter-spacing: 5px;
+    }
+
+    .hero p {
+        letter-spacing: 2px;
+        line-height: 1.8;
+    }
+
+    .scroll-section {
+        height: 400vh;
+    }
+
+    .stage-heading {
+        top: 12%;
+        left: 7%;
+        right: 7%;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .stage-heading h2 {
+        font-size: 32px;
+    }
+
+    .stage-heading p {
+        font-size: 12px;
+    }
+
+    .watch-scene {
+        width: 75vw;
+        min-width: 0;
+        left: 50%;
+        top: 62%;
+    }
+
+    .photo-shade {
+        background: rgba(0,0,0,.45);
+    }
+
+    .watch-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .watch-card img {
+        height: 260px;
+    }
+
+    .about {
+        background-attachment: scroll;
+    }
+
+    .contact-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-btn {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">WATCHES</div>
+
+    <button class="menu-btn" id="menuBtn"
+        aria-label="Open navigation menu">☰</button>
+
+    <div class="nav-links" id="navLinks">
+        <a href="#home">HOME</a>
+        <a href="#collection">COLLECTION</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+    </div>
+
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="hero-small">
+            TIMELESS ELEGANCE
+        </div>
+
+        <h1>WATCHES</h1>
+
+        <p>PRECISION • STYLE • PERFECTION</p>
+
+        <a href="#collection" class="hero-btn">
+            EXPLORE COLLECTION
+        </a>
+
+    </div>
+
+    <div class="scroll-indicator">
+        SCROLL TO EXPLORE ↓
+    </div>
+
+</section>
+
+
+<!-- =========================
+     THREE PHOTO SCROLL ANIMATION
+========================= -->
+
+<section class="scroll-section" id="experience">
+
+    <div class="sticky-stage">
+
+        <!-- FIRST PHOTO -->
+
+        <img
+            id="photo1"
+            class="stage-photo"
+            src="watch-hero.webp"
+            alt="Watch hero"
+        >
+
+        <!-- SECOND PHOTO -->
+
+        <img
+            id="photo2"
+            class="stage-photo"
+            src="webpwatch-exploded.webp"
+            alt="Watch components"
+        >
+
+        <!-- THIRD PHOTO -->
+
+        <img
+            id="photo3"
+            class="stage-photo"
+            src="watch-finished.webp"
+            alt="Finished watch"
+        >
+
+        <div class="photo-shade"></div>
+
+
+        <!-- ANIMATION TEXT -->
+
+        <div class="stage-heading">
+
+            <span>ENGINEERING THE EXTRAORDINARY</span>
+
+            <h2>BEYOND<br>TIME.</h2>
+
+            <p>
+                Discover the beauty of watchmaking.
+                Every detail represents precision,
+                craftsmanship and timeless style.
+            </p>
+
+        </div>
+
+
+        <!-- ANIMATED WATCH ILLUSTRATION -->
+
+        <div class="watch-scene">
+
+            <svg viewBox="0 0 500 500"
+                xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+
+                    <linearGradient id="goldGradient"
+                        x1="0%" y1="0%" x2="100%" y2="100%">
+
+                        <stop offset="0%" stop-color="#fff0b5"/>
+                        <stop offset="45%" stop-color="#d6ad60"/>
+                        <stop offset="100%" stop-color="#80521c"/>
+
+                    </linearGradient>
+
+                    <radialGradient id="dialGradient">
+
+                        <stop offset="0%" stop-color="#343434"/>
+                        <stop offset="100%" stop-color="#090909"/>
+
+                    </radialGradient>
+
+                </defs>
+
+
+                <!-- TOP STRAP -->
+
+                <g class="watch-top">
+
+                    <rect x="195" y="10"
+                        width="110" height="125"
+                        rx="20"
+                        fill="#171717"
+                        stroke="url(#goldGradient)"
+                        stroke-width="5"/>
+
+                    <path d="M220 20 V120 M280 20 V120"
+                        stroke="#777"
+                        stroke-width="3"/>
+
+                </g>
+
+
+                <!-- BOTTOM STRAP -->
+
+                <g class="watch-bottom">
+
+                    <rect x="195" y="365"
+                        width="110" height="125"
+                        rx="20"
+                        fill="#171717"
+                        stroke="url(#goldGradient)"
+                        stroke-width="5"/>
+
+                    <path d="M220 380 V475 M280 380 V475"
+                        stroke="#777"
+                        stroke-width="3"/>
+
+                </g>
+
+
+                <!-- LEFT COMPONENT -->
+
+                <g class="watch-left">
+
+                    <rect x="90" y="205"
+                        width="85" height="90"
+                        rx="15"
+                        fill="#222"
+                        stroke="url(#goldGradient)"
+                        stroke-width="6"/>
+
+                    <circle cx="125" cy="250"
+                        r="12" fill="url(#goldGradient)"/>
+
+                </g>
+
+
+                <!-- RIGHT COMPONENT -->
+
+                <g class="watch-right">
+
+                    <rect x="325" y="205"
+                        width="85" height="90"
+                        rx="15"
+                        fill="#222"
+                        stroke="url(#goldGradient)"
+                        stroke-width="6"/>
+
+                    <circle cx="375" cy="250"
+                        r="12" fill="url(#goldGradient)"/>
+
+                </g>
+
+
+                <!-- WATCH CASE -->
+
+                <g class="watch-body">
+
+                    <circle cx="250" cy="250"
+                        r="145"
+                        fill="#111"
+                        stroke="url(#goldGradient)"
+                        stroke-width="13"/>
+
+                    <circle cx="250" cy="250"
+                        r="125"
+                        fill="url(#dialGradient)"
+                        stroke="#aaa"
+                        stroke-width="2"/>
+
+                </g>
+
+
+                <!-- MOVEMENT -->
+
+                <g class="watch-movement">
+
+                    <circle cx="250" cy="250"
+                        r="105"
+                        fill="none"
+                        stroke="#a67b39"
+                        stroke-width="2"
+                        stroke-dasharray="5 7"/>
+
+                    <circle cx="250" cy="250"
+                        r="75"
+                        fill="none"
+                        stroke="#777"
+                        stroke-width="2"/>
+
+                    <circle cx="250" cy="250"
+                        r="15"
+                        fill="url(#goldGradient)"/>
+
+                </g>
+
+
+                <!-- FIRST GEAR -->
+
+                <g class="watch-gear-one">
+
+                    <circle cx="205" cy="205"
+                        r="30"
+                        fill="#252525"
+                        stroke="url(#goldGradient)"
+                        stroke-width="5"/>
+
+                    <circle cx="205" cy="205"
+                        r="12"
+                        fill="url(#goldGradient)"/>
+
+                    <path d="M205 175 V235 M175 205 H235"
+                        stroke="#ddd"
+                        stroke-width="3"/>
+
+                </g>
+
+
+                <!-- SECOND GEAR -->
+
+                <g class="watch-gear-two">
+
+                    <circle cx="300" cy="300"
+                        r="30"
+                        fill="#252525"
+                        stroke="url(#goldGradient)"
+                        stroke-width="5"/>
+
+                    <circle cx="300" cy="300"
+                        r="12"
+                        fill="url(#goldGradient)"/>
+
+                    <path d="M300 270 V330 M270 300 H330"
+                        stroke="#ddd"
+                        stroke-width="3"/>
+
+                </g>
+
+
+                <!-- DIAL MARKERS -->
+
+                <g fill="url(#goldGradient)">
+
+                    <circle cx="250" cy="128" r="4"/>
+                    <circle cx="372" cy="250" r="4"/>
+                    <circle cx="250" cy="372" r="4"/>
+                    <circle cx="128" cy="250" r="4"/>
+
+                </g>
+
+
+                <!-- WATCH HANDS -->
+
+                <g stroke="url(#goldGradient)"
+                    stroke-linecap="round">
+
+                    <path d="M250 250 L250 175"
+                        stroke-width="6"/>
+
+                    <path d="M250 250 L310 270"
+                        stroke-width="4"/>
+
+                </g>
+
+                <circle cx="250" cy="250"
+                    r="8" fill="#fff0b5"/>
+
+
+                <!-- GLASS -->
+
+                <g class="watch-glass">
+
+                    <circle cx="250" cy="250"
+                        r="145"
+                        fill="none"
+                        stroke="#ffffff"
+                        stroke-opacity=".35"
+                        stroke-width="4"/>
+
+                </g>
+
+            </svg>
+
+        </div>
+
+
+        <div class="scroll-hint">
+            KEEP SCROLLING ↓
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     COLLECTION
+========================= -->
+
+<section class="collection" id="collection">
+
+    <div class="section-label">
+        OUR SELECTION
+    </div>
+
+    <h2 class="section-title">
+        THE COLLECTION
+    </h2>
+
+    <p class="section-description">
+        Explore our watch collection and discover
+        a style that matches your personality.
+        Designed for those who value time and elegance.
+    </p>
+
+
+    <div class="watch-grid">
+
+        <div class="watch-card">
+
+            <img src="watch-hero.webp"
+                alt="Premium watch">
+
+            <div class="watch-card-content">
+
+                <h3>CLASSIC STYLE</h3>
+
+                <p>
+                    A timeless design for everyday elegance.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="watch-card">
+
+            <img src="webpwatch-exploded.webp"
+                alt="Watch mechanism">
+
+            <div class="watch-card-content">
+
+                <h3>PRECISION DESIGN</h3>
+
+                <p>
+                    Discover the intricate beauty
+                    of watch components.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="watch-card">
+
+            <img src="watch-fi
+
+            </div>
+
+        </div>
+
+        <div class="watch-card">
+
+            <img src="watch-finished.webp"
+                alt="Finished watch">
+
+            <div class="watch-card-content">
+
+                <h3>PREMIUM FINISH</h3>
+
+                <p>
+                    Sophisticated looks with
+                    timeless appeal.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <div class="about-content">
+
+        <div class="section-label">
+            OUR PHILOSOPHY
+        </div>
+
+        <h2>TIME IS PRECIOUS.</h2>
+
+        <p>
+            A watch is more than an instrument
+            that tells time. It is a statement
+            of personality, confidence and style.
+
+            Explore our collection and find
+            the timepiece that suits you.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+    <div class="section-label">
+        VISIT OUR STORE
+    </div>
+
+    <h2>GET IN TOUCH</h2>
+
+    <div class="contact-info">
+
+        <p>
+            <strong>SHOP:</strong> WATCHES
+        </p>
+
+        <p>
+            <strong>PHONE:</strong> 9887655445
+        </p>
+
+        <p>
+            <strong>ADDRESS:</strong>
+            K.C. Road, Barnala, Punjab, India
+        </p>
+
+        <p>
+            <strong>TAGLINE:</strong> Sells best shop
+        </p>
+
+    </div>
+
+    <div class="contact-buttons">
+
+        <a class="contact-btn"
+            href="tel:9887655445">
+            CALL NOW
+        </a>
+
+        <a class="contact-btn"
+            href="https://wa.me/919887655445"
+            target="_blank"
+            rel="noopener">
+            WHATSAPP
+        </a>
+
+        <a class="contact-btn"
+            href="https://www.google.com/maps/search/?api=1&query=K.C.+Road+Barnala+Punjab+India"
+            target="_blank"
+            rel="noopener">
+            GET DIRECTIONS
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="footer-logo">
+        WATCHES
+    </div>
+
+    <p>
+        TIMELESS ELEGANCE • PREMIUM STYLE
+    </p>
+
+    <p>
+        © 2026 WATCHES. All Rights Reserved.
+    </p>
+
+    <p class="website-contact">
+        For website contact :- chetasjindal8@gmail.com
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* MOBILE MENU */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+
+    navLinks.classList.toggle("active");
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+
+    });
+
+});
+
+
+/* SCROLL ANIMATION */
+
+const animationSection =
+    document.querySelector(".scroll-section");
+
+const photo1 =
+    document.getElementById("photo1");
+
+const photo2 =
+    document.getElementById("photo2");
+
+const photo3 =
+    document.getElementById("photo3");
+
+
+function clamp(value, min, max) {
+
+    return Math.min(Math.max(value, min), max);
+
+}
+
+
+function smoothStep(start, end, value) {
+
+    const x = clamp(
+        (value - start) / (end - start),
+        0,
+        1
+    );
+
+    return x * x * (3 - 2 * x);
+
+}
+
+
+function updateScrollAnimation() {
+
+    if (!animationSection) return;
+
+    const sectionHeight =
+        animationSection.offsetHeight -
+        window.innerHeight;
+
+    if (sectionHeight <= 0) return;
+
+
+    const progress = clamp(
+
+        -animationSection.getBoundingClientRect().top /
+        sectionHeight,
+
+        0,
+        1
+
+    );
+
+
+    /* BACKGROUND PHOTO TRANSITIONS */
+
+    const transitionOne =
+        smoothStep(0.20, 0.40, progress);
+
+    const transitionTwo =
+        smoothStep(0.60, 0.80, progress);
+
+
+    photo1.style.opacity =
+        1 - transitionOne;
+
+    photo2.style.opacity =
+        transitionOne * (1 - transitionTwo);
+
+    photo3.style.opacity =
+        transitionTwo;
+
+
+    /* WATCH OPENING AND CLOSING */
+
+    const opening =
+        smoothStep(0.20, 0.50, progress);
+
+    const closing =
+        smoothStep(0.65, 0.90, progress);
+
+    const explosion =
+        opening * (1 - closing);
+
+
+    document.documentElement.style.setProperty(
+        "--explode",
+        explosion
+    );
+
+
+    /* WATCH ROTATION */
+
+    const rotation =
+        progress * 360;
+
+    document.documentElement.style.setProperty(
+        "--watch-rotation",
+        rotation + "deg"
+    );
+
+}
+
+
+/* SCROLL EVENTS */
+
+window.addEventListener(
+    "scroll",
+    updateScrollAnimation,
+    { passive: true }
+);
+
+window.addEventListener(
+    "resize",
+    updateScrollAnimation
+);
+
+
+/* INITIAL UPDATE */
+
+updateScrollAnimation();
+
+
+/* IMAGE LOADING CHECK */
+
+[
+    photo1,
+    photo2,
+    photo3
+].forEach(image => {
+
+    image.addEventListener("error", function() {
+
+        console.error(
+            "Image failed to load:",
+            image.getAttribute("src")
+        );
+
+    });
+
+    image.addEventListener("load", function() {
+
+        console.log(
+            "Image loaded successfully:",
+            image.getAttribute("src")
+        );
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
